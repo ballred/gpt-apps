@@ -1,0 +1,36 @@
+/* Compliance Interpreter Styles */
+.sidebar-header { margin-bottom: var(--space-lg); }
+.sidebar-header h2 { font-size: 1.25rem; }
+.source-list, .query-list { display: flex; flex-direction: column; gap: var(--space-xs); }
+.header-left { display: flex; align-items: center; gap: var(--space-md); }
+.header-left h1 { font-size: 1.125rem; }
+.header-right { margin-left: auto; }
+
+.compliance-layout { display: grid; grid-template-columns: 1fr 350px; gap: var(--space-lg); }
+.query-panel, .checklist-panel { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: var(--space-lg); }
+.query-panel h3, .checklist-panel h3 { font-size: 1rem; margin-bottom: var(--space-md); }
+
+.query-input-section { margin-bottom: var(--space-lg); }
+.query-input-section .form-textarea { margin-bottom: var(--space-md); }
+
+.answer-section { padding-top: var(--space-lg); border-top: 1px solid var(--border-color); }
+.answer-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-md); }
+.answer-header .badge-success { background: rgba(16,163,127,0.2); color: var(--success); }
+.answer-header .badge-warning { background: rgba(245,166,35,0.2); color: var(--warning); }
+.answer-header .badge-error { background: rgba(239,68,68,0.2); color: var(--error); }
+.answer-content { color: var(--text-secondary); line-height: 1.7; margin-bottom: var(--space-lg); }
+
+.citations-section h5 { font-size: 0.875rem; color: var(--text-muted); margin-bottom: var(--space-sm); }
+.citation-item { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-sm); background: var(--bg-tertiary); border-radius: var(--radius-sm); margin-bottom: var(--space-xs); font-size: 0.875rem; cursor: pointer; }
+.citation-item:hover { background: var(--bg-hover); }
+.citation-icon { color: var(--accent); }
+
+.checklist { display: flex; flex-direction: column; gap: var(--space-sm); }
+.check-item { display: flex; align-items: flex-start; gap: var(--space-sm); padding: var(--space-sm); background: var(--bg-tertiary); border-radius: var(--radius-md); }
+.check-status { flex-shrink: 0; }
+.check-status.pass { color: var(--success); }
+.check-status.fail { color: var(--error); }
+.check-status.warn { color: var(--warning); }
+.check-content { flex: 1; }
+.check-title { font-weight: 500; font-size: 0.875rem; margin-bottom: 2px; }
+.check-detail { font-size: 0.75rem; color: var(--text-muted); }

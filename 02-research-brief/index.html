@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research Brief Factory | GPT Apps</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <h2>Brief Factory</h2>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">Recent Briefs</span>
+        </div>
+        <div class="brief-list">
+          <div class="sidebar-item active">
+            <span class="brief-icon">📊</span>
+            <div class="brief-info">
+              <span class="brief-name">AI Market Trends 2025</span>
+              <span class="brief-date text-muted">Today</span>
+            </div>
+          </div>
+          <div class="sidebar-item">
+            <span class="brief-icon">🏢</span>
+            <div class="brief-info">
+              <span class="brief-name">Competitor Analysis: Acme</span>
+              <span class="brief-date text-muted">Yesterday</span>
+            </div>
+          </div>
+          <div class="sidebar-item">
+            <span class="brief-icon">💰</span>
+            <div class="brief-info">
+              <span class="brief-name">Q4 Investment Outlook</span>
+              <span class="brief-date text-muted">Dec 18</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">Sources</span>
+        </div>
+        <div class="source-list" id="source-list">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <a href="../index.html" class="btn btn-ghost btn-sm">← Back</a>
+          <h1>Research Brief Factory</h1>
+        </div>
+        <div class="header-right">
+          <button class="btn btn-secondary" onclick="exportBrief()">
+            <span>📤</span>
+            <span>Export</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <!-- Input View -->
+        <div id="input-view" class="view">
+          <div class="input-container">
+            <h2>Generate Research Brief</h2>
+            <p class="text-muted">Enter a topic or question to generate a comprehensive research brief.</p>
+
+            <div class="form-group">
+              <label class="form-label">Research Topic or Question</label>
+              <textarea id="topic-input" class="form-textarea" rows="3" placeholder="e.g., What are the key trends in AI adoption for enterprise software in 2025?">What are the key trends in AI adoption for enterprise software in 2025?</textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Brief Type</label>
+                <select id="brief-type" class="form-select">
+                  <option value="executive">Executive Summary</option>
+                  <option value="detailed">Detailed Analysis</option>
+                  <option value="competitive">Competitive Intel</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Target Audience</label>
+                <select id="audience" class="form-select">
+                  <option value="ceo">CEO / Board</option>
+                  <option value="product">Product Team</option>
+                  <option value="legal">Legal / Compliance</option>
+                  <option value="technical">Technical Team</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Additional Context (optional)</label>
+              <textarea id="context-input" class="form-textarea" rows="2" placeholder="Add any internal context, constraints, or specific areas to focus on..."></textarea>
+            </div>
+
+            <div class="upload-section">
+              <div class="upload-zone" onclick="document.getElementById('file-input').click()">
+                <div class="upload-zone-icon">📎</div>
+                <div class="upload-zone-text">
+                  <strong>Attach reference documents</strong> (optional)
+                </div>
+              </div>
+              <input type="file" id="file-input" hidden multiple>
+            </div>
+
+            <button class="btn btn-primary btn-lg" onclick="generateBrief()">
+              <span>🔍</span>
+              <span>Generate Brief</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Brief View -->
+        <div id="brief-view" class="view" style="display: none;">
+          <div class="brief-container">
+            <!-- Brief Header -->
+            <div class="brief-header">
+              <div class="brief-title-section">
+                <h2 id="brief-title">AI Adoption Trends in Enterprise Software 2025</h2>
+                <div class="brief-meta">
+                  <span class="badge badge-info">Executive Brief</span>
+                  <span class="text-muted">Generated Dec 22, 2024</span>
+                </div>
+              </div>
+              <div class="stakeholder-tabs">
+                <button class="tab active" data-stakeholder="ceo">CEO View</button>
+                <button class="tab" data-stakeholder="product">Product</button>
+                <button class="tab" data-stakeholder="legal">Legal</button>
+              </div>
+            </div>
+
+            <!-- Brief Content -->
+            <div class="brief-content" id="brief-content">
+              <!-- Rendered by JS -->
+            </div>
+
+            <!-- Citation Sidebar -->
+            <div class="citation-sidebar" id="citation-sidebar">
+              <h4>Sources & Citations</h4>
+              <div class="citation-list" id="citation-list">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutor Quiz Engine | GPT Apps</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <h2>Tutor Quiz</h2>
+        <span class="badge badge-info">AI Powered</span>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">Topics</span>
+        </div>
+        <div class="topic-list">
+          <div class="sidebar-item active" data-topic="ml-basics">
+            <span class="topic-icon">🤖</span>
+            <span>ML Basics</span>
+          </div>
+          <div class="sidebar-item" data-topic="neural-networks">
+            <span class="topic-icon">🧠</span>
+            <span>Neural Networks</span>
+          </div>
+          <div class="sidebar-item" data-topic="python">
+            <span class="topic-icon">🐍</span>
+            <span>Python Fundamentals</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">Progress</span>
+        </div>
+        <div class="progress-stats">
+          <div class="stat">
+            <span class="stat-value" id="correct-count">0</span>
+            <span class="stat-label">Correct</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="total-count">0</span>
+            <span class="stat-label">Attempted</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="streak-count">0</span>
+            <span class="stat-label">Streak</span>
+          </div>
+        </div>
+        <div class="progress">
+          <div class="progress-bar" id="mastery-bar" style="width: 0%"></div>
+        </div>
+        <span class="text-muted text-sm">Mastery: <span id="mastery-percent">0%</span></span>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-outline" onclick="resetProgress()">Reset Progress</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <a href="../index.html" class="btn btn-ghost btn-sm">← Back</a>
+          <h1>Machine Learning Basics</h1>
+        </div>
+        <div class="header-right">
+          <button class="btn btn-secondary" id="mode-toggle">
+            <span id="mode-icon">📝</span>
+            <span id="mode-text">Quiz Mode</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <!-- Upload View -->
+        <div id="upload-view" class="view" style="display: none;">
+          <div class="upload-container">
+            <div class="upload-zone" onclick="document.getElementById('file-input').click()">
+              <div class="upload-zone-icon">📚</div>
+              <div class="upload-zone-text">
+                <strong>Click to upload</strong> notes, syllabus, or textbook chapters
+              </div>
+              <div class="text-muted text-sm">PDF, TXT, or Markdown files</div>
+            </div>
+            <input type="file" id="file-input" hidden accept=".pdf,.txt,.md">
+
+            <div class="divider"></div>
+
+            <div class="form-group">
+              <label class="form-label">Or paste content directly</label>
+              <textarea class="form-textarea" id="content-input" rows="6" placeholder="Paste your study material here..."></textarea>
+            </div>
+
+            <button class="btn btn-primary btn-lg" onclick="generateQuiz()">Generate Quiz</button>
+          </div>
+        </div>
+
+        <!-- Quiz View -->
+        <div id="quiz-view" class="view">
+          <div class="quiz-container">
+            <!-- Question Card -->
+            <div class="question-card" id="question-card">
+              <div class="question-header">
+                <span class="question-number">Question <span id="q-num">1</span> of <span id="q-total">5</span></span>
+                <span class="badge badge-info" id="q-difficulty">Medium</span>
+              </div>
+              <div class="question-text" id="question-text">
+                What is the primary goal of supervised learning?
+              </div>
+              <div class="options" id="options">
+                <!-- Options rendered by JS -->
+              </div>
+            </div>
+
+            <!-- Feedback Card -->
+            <div class="feedback-card" id="feedback-card" style="display: none;">
+              <div class="feedback-header">
+                <span class="feedback-icon" id="feedback-icon">✓</span>
+                <span class="feedback-title" id="feedback-title">Correct!</span>
+              </div>
+              <div class="feedback-explanation" id="feedback-explanation">
+                <!-- AI explanation -->
+              </div>
+              <button class="btn btn-primary" onclick="nextQuestion()">Next Question</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Study View -->
+        <div id="study-view" class="view" style="display: none;">
+          <div class="chat-container">
+            <div class="chat-messages" id="chat-messages">
+              <div class="chat-message ai">
+                <div class="chat-avatar">🤖</div>
+                <div class="chat-bubble">
+                  I'm your AI tutor! Ask me anything about the topic, and I'll explain it in a way that helps you understand. You can also ask me to quiz you on specific concepts.
+                </div>
+              </div>
+            </div>
+            <div class="chat-input-container">
+              <div class="chat-input-wrapper">
+                <textarea class="chat-input" id="tutor-input" placeholder="Ask a question..." rows="1"></textarea>
+                <button class="btn btn-primary" onclick="sendTutorMessage()">Send</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

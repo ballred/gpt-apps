@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decision Journal | GPT Apps</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <h2>Decisions</h2>
+        <button class="btn btn-primary btn-sm" onclick="showNewDecision()">+ New</button>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">Timeline</span>
+        </div>
+        <div class="decision-list" id="decision-list">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">Filters</span>
+        </div>
+        <div class="filter-list">
+          <div class="sidebar-item active" data-filter="all">
+            <span>All Decisions</span>
+            <span class="badge badge-neutral">6</span>
+          </div>
+          <div class="sidebar-item" data-filter="pending">
+            <span>Pending Review</span>
+            <span class="badge badge-warning">2</span>
+          </div>
+          <div class="sidebar-item" data-filter="validated">
+            <span>Validated</span>
+            <span class="badge badge-success">3</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-stats">
+        <div class="stat-card">
+          <span class="stat-label">Decision Accuracy</span>
+          <span class="stat-value">73%</span>
+          <div class="progress">
+            <div class="progress-bar" style="width: 73%"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <a href="../index.html" class="btn btn-ghost btn-sm">← Back</a>
+          <h1>Decision Journal & Premortem</h1>
+        </div>
+        <div class="header-right">
+          <button class="btn btn-secondary" onclick="exportDecisions()">
+            <span>📤</span>
+            <span>Export</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <!-- New Decision Form -->
+        <div id="new-decision-view" class="view" style="display: none;">
+          <div class="form-container">
+            <h2>Record New Decision</h2>
+            <p class="text-muted">Document your decision-making process for future learning.</p>
+
+            <form id="decision-form" onsubmit="saveDecision(event)">
+              <div class="form-group">
+                <label class="form-label">Decision Title</label>
+                <input type="text" class="form-input" id="decision-title" placeholder="e.g., Switch to new CI/CD platform" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Context & Background</label>
+                <textarea class="form-textarea" id="decision-context" rows="3" placeholder="What situation led to this decision?"></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Alternatives Considered</label>
+                <div class="alternatives-list" id="alternatives-list">
+                  <div class="alternative-item">
+                    <input type="text" class="form-input" placeholder="Alternative 1">
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="removeAlternative(this)">×</button>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="addAlternative()">+ Add Alternative</button>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Confidence Level</label>
+                  <select class="form-select" id="decision-confidence">
+                    <option value="high">High (>80%)</option>
+                    <option value="medium" selected>Medium (50-80%)</option>
+                    <option value="low">Low (<50%)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Review Date</label>
+                  <input type="date" class="form-input" id="decision-review">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Key Assumptions</label>
+                <textarea class="form-textarea" id="decision-assumptions" rows="2" placeholder="What assumptions are you making?"></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Success Metrics</label>
+                <textarea class="form-textarea" id="decision-metrics" rows="2" placeholder="How will you measure if this decision was correct?"></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="showDecisionList()">Cancel</button>
+                <button type="button" class="btn btn-outline" onclick="runPremortem()">🔮 Run Premortem</button>
+                <button type="submit" class="btn btn-primary">Save Decision</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Decision Detail View -->
+        <div id="decision-detail-view" class="view">
+          <div class="decision-detail" id="decision-detail">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Premortem Modal -->
+        <div id="premortem-modal" class="modal" style="display: none;">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3>🔮 AI Premortem Analysis</h3>
+              <button class="btn btn-ghost btn-sm" onclick="closePremortem()">×</button>
+            </div>
+            <div class="modal-body" id="premortem-content">
+              <div class="typing-indicator">
+                <span class="typing-dot"></span>
+                <span class="typing-dot"></span>
+                <span class="typing-dot"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

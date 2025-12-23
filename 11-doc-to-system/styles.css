@@ -1,0 +1,29 @@
+/* Doc-to-System Styles */
+.sidebar-header { margin-bottom: var(--space-lg); }
+.sidebar-header h2 { font-size: 1.25rem; }
+.doc-types { display: flex; flex-direction: column; gap: var(--space-xs); }
+.header-left { display: flex; align-items: center; gap: var(--space-md); }
+.header-left h1 { font-size: 1.125rem; }
+.upload-container { max-width: 500px; margin: var(--space-2xl) auto; text-align: center; }
+
+.results-layout { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); }
+.preview-panel, .extraction-panel { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: var(--space-lg); }
+.preview-panel h3, .extraction-panel h3 { font-size: 1rem; margin-bottom: var(--space-md); }
+.panel-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-md); }
+
+.mock-invoice { background: white; color: #333; padding: var(--space-lg); border-radius: var(--radius-md); font-family: monospace; }
+.invoice-header { font-size: 1.25rem; font-weight: bold; margin-bottom: var(--space-md); border-bottom: 2px solid #333; padding-bottom: var(--space-sm); }
+.invoice-row { display: flex; justify-content: space-between; padding: var(--space-sm) 0; border-bottom: 1px solid #ddd; }
+.invoice-row.total { font-weight: bold; font-size: 1.125rem; border-bottom: none; margin-top: var(--space-md); }
+
+.fields-list { display: flex; flex-direction: column; gap: var(--space-sm); margin-bottom: var(--space-lg); }
+.field-item { display: flex; align-items: center; gap: var(--space-md); padding: var(--space-sm) var(--space-md); background: var(--bg-tertiary); border-radius: var(--radius-md); }
+.field-label { font-size: 0.75rem; color: var(--text-muted); width: 100px; }
+.field-value { flex: 1; font-weight: 500; }
+.field-confidence { font-size: 0.75rem; padding: 2px 6px; border-radius: var(--radius-sm); }
+.confidence-high { background: rgba(16,163,127,0.2); color: var(--success); }
+.confidence-medium { background: rgba(245,166,35,0.2); color: var(--warning); }
+.field-edit { padding: 4px 8px; background: transparent; border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-muted); cursor: pointer; }
+
+.integration-actions h4 { font-size: 0.875rem; margin-bottom: var(--space-md); color: var(--text-muted); }
+.integration-btns { display: flex; gap: var(--space-sm); flex-wrap: wrap; }

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeetingOps | GPT Apps</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <h2>MeetingOps</h2>
+        <span class="badge badge-success">Connected</span>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">Integrations</span>
+        </div>
+        <div class="integration-list">
+          <div class="integration-item connected">
+            <span class="integration-icon">📅</span>
+            <span>Google Calendar</span>
+            <span class="status-dot"></span>
+          </div>
+          <div class="integration-item connected">
+            <span class="integration-icon">🎥</span>
+            <span>Zoom</span>
+            <span class="status-dot"></span>
+          </div>
+          <div class="integration-item connected">
+            <span class="integration-icon">💬</span>
+            <span>Slack</span>
+            <span class="status-dot"></span>
+          </div>
+          <div class="integration-item">
+            <span class="integration-icon">📋</span>
+            <span>Jira</span>
+            <span class="badge badge-neutral btn-sm">Connect</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">Recent Meetings</span>
+        </div>
+        <div class="meeting-list" id="meeting-list">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <a href="../index.html" class="btn btn-ghost btn-sm">← Back</a>
+          <h1>Meeting to Actions</h1>
+        </div>
+        <div class="header-right">
+          <button class="btn btn-secondary" onclick="showUpload()">
+            <span>📝</span>
+            <span>Upload Transcript</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <!-- Upload View -->
+        <div id="upload-view" class="view" style="display: none;">
+          <div class="upload-container">
+            <h2>Process Meeting</h2>
+            <p class="text-muted">Upload a transcript or paste meeting notes to extract decisions and actions.</p>
+
+            <div class="upload-zone" onclick="document.getElementById('file-input').click()">
+              <div class="upload-zone-icon">🎙️</div>
+              <div class="upload-zone-text">
+                <strong>Drop transcript file</strong> or click to upload
+              </div>
+              <div class="text-muted" style="font-size: 0.875rem;">VTT, SRT, TXT, or Zoom transcript</div>
+            </div>
+            <input type="file" id="file-input" hidden>
+
+            <div class="divider"></div>
+
+            <div class="form-group">
+              <label class="form-label">Or paste transcript</label>
+              <textarea id="transcript-input" class="form-textarea" rows="8" placeholder="Paste meeting transcript here..."></textarea>
+            </div>
+
+            <button class="btn btn-primary btn-lg" onclick="processMeeting()">
+              <span>⚡</span>
+              <span>Process Meeting</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Results View -->
+        <div id="results-view" class="view">
+          <div class="results-container">
+            <!-- Meeting Header -->
+            <div class="meeting-header">
+              <div class="meeting-info">
+                <h2 id="meeting-title">Q4 Product Planning Sync</h2>
+                <div class="meeting-meta">
+                  <span>📅 Dec 22, 2024</span>
+                  <span>⏱️ 45 min</span>
+                  <span>👥 6 participants</span>
+                </div>
+              </div>
+              <div class="meeting-actions">
+                <button class="btn btn-ghost" onclick="regenerate()">🔄 Regenerate</button>
+                <button class="btn btn-secondary" onclick="shareResults()">📤 Share</button>
+              </div>
+            </div>
+
+            <!-- Summary Section -->
+            <div class="result-section">
+              <div class="section-header">
+                <h3><span>📋</span> Meeting Summary</h3>
+              </div>
+              <div class="summary-content" id="summary-content">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <!-- Decisions Section -->
+            <div class="result-section">
+              <div class="section-header">
+                <h3><span>✅</span> Decisions Made</h3>
+                <span class="badge badge-success" id="decisions-count">3</span>
+              </div>
+              <div class="decisions-list" id="decisions-list">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <!-- Action Items Section -->
+            <div class="result-section">
+              <div class="section-header">
+                <h3><span>📌</span> Action Items</h3>
+                <span class="badge badge-warning" id="actions-count">5</span>
+              </div>
+              <div class="actions-list" id="actions-list">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <!-- Follow-ups Section -->
+            <div class="result-section">
+              <div class="section-header">
+                <h3><span>📧</span> Follow-up Messages</h3>
+              </div>
+              <div class="followups-grid" id="followups-grid">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <!-- Send Actions -->
+            <div class="send-actions">
+              <button class="btn btn-outline" onclick="sendToSlack()">
+                <span>💬</span>
+                <span>Send to Slack</span>
+              </button>
+              <button class="btn btn-outline" onclick="createTasks()">
+                <span>📋</span>
+                <span>Create Jira Tickets</span>
+              </button>
+              <button class="btn btn-outline" onclick="sendEmails()">
+                <span>📧</span>
+                <span>Send Follow-up Emails</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

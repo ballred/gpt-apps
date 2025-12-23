@@ -1,0 +1,276 @@
+/* Brand Voice Studio - Custom Styles */
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.sidebar-header h2 {
+  font-size: 1.25rem;
+}
+
+.voice-list,
+.recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.voice-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.voice-name {
+  font-weight: 500;
+}
+
+.voice-desc {
+  font-size: 0.75rem;
+}
+
+.voice-icon {
+  font-size: 1.25rem;
+}
+
+/* Header */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.header-left h1 {
+  font-size: 1.125rem;
+}
+
+.header-right {
+  margin-left: auto;
+}
+
+/* Studio Layout */
+.studio-layout {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: var(--space-lg);
+  min-height: 400px;
+}
+
+/* Panels */
+.panel {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.panel-header h3 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.panel-actions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+/* Input Panel */
+.input-panel .form-textarea {
+  flex: 1;
+  border: none;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background: transparent;
+  resize: none;
+  padding: var(--space-lg);
+  min-height: 300px;
+}
+
+.input-panel .form-textarea:focus {
+  outline: none;
+}
+
+/* Controls Panel */
+.controls-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  min-width: 200px;
+  justify-content: center;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.channel-tabs {
+  flex-wrap: wrap;
+  border: none;
+  gap: var(--space-xs);
+}
+
+.channel-tabs .tab {
+  padding: var(--space-xs) var(--space-sm);
+  font-size: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  margin: 0;
+}
+
+.channel-tabs .tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.options-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.checkbox-label input {
+  accent-color: var(--accent);
+}
+
+/* Output Panel */
+.output-container {
+  flex: 1;
+  padding: var(--space-lg);
+  overflow-y: auto;
+}
+
+.output-text {
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.output-text .highlight {
+  background: var(--accent-light);
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+/* Variants Section */
+.variants-section {
+  margin-top: var(--space-xl);
+}
+
+.variants-section .section-header {
+  margin-bottom: var(--space-md);
+}
+
+.variants-section h3 {
+  font-size: 1rem;
+}
+
+.variants-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.variant-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+}
+
+.variant-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+}
+
+.variant-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-weight: 500;
+}
+
+.variant-content {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Processing State */
+.processing .transform-icon {
+  animation: spin 1s linear infinite;
+}
+
+/* Diff View */
+.diff-view {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+.diff-added {
+  background: rgba(16, 163, 127, 0.2);
+  color: var(--success);
+}
+
+.diff-removed {
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--error);
+  text-decoration: line-through;
+}
+
+/* Brand Guidelines Panel */
+.guidelines-panel {
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  margin-top: var(--space-md);
+  font-size: 0.875rem;
+}
+
+.guidelines-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.guidelines-item:last-child {
+  margin-bottom: 0;
+}
+
+.guidelines-check {
+  color: var(--success);
+}
+
+.guidelines-warning {
+  color: var(--warning);
+}

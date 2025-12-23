@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creative Brief Pipeline | GPT Apps</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="app-sidebar">
+      <div class="sidebar-header"><h2>Creative</h2></div>
+      <div class="section">
+        <div class="section-header"><span class="section-title">Brand Assets</span></div>
+        <div class="asset-list">
+          <div class="sidebar-item"><span>🎨</span><span>Brand Colors</span></div>
+          <div class="sidebar-item"><span>✏️</span><span>Typography</span></div>
+          <div class="sidebar-item"><span>📷</span><span>Image Library</span></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-header"><span class="section-title">Recent Briefs</span></div>
+        <div class="brief-list">
+          <div class="sidebar-item active"><span>Product Launch Q1</span></div>
+          <div class="sidebar-item"><span>Holiday Campaign</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <a href="../index.html" class="btn btn-ghost btn-sm">← Back</a>
+          <h1>Creative Brief Pipeline</h1>
+        </div>
+        <div class="header-right">
+          <button class="btn btn-secondary" onclick="exportAssets()">📤 Export to Figma</button>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="creative-layout">
+          <div class="brief-panel">
+            <h3>Creative Brief</h3>
+            <div class="form-group">
+              <label class="form-label">Campaign Objective</label>
+              <input type="text" class="form-input" id="objective" value="Launch new AI-powered features to existing customers">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Target Audience</label>
+              <input type="text" class="form-input" id="audience" value="Enterprise software teams, 100-500 employees">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tone</label>
+              <select class="form-select" id="tone">
+                <option value="professional">Professional & Trustworthy</option>
+                <option value="innovative" selected>Innovative & Exciting</option>
+                <option value="friendly">Friendly & Approachable</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Key Message</label>
+              <textarea class="form-textarea" id="message" rows="2">Work smarter with AI that understands your workflow</textarea>
+            </div>
+            <button class="btn btn-primary" onclick="generateAssets()">✨ Generate Assets</button>
+          </div>
+
+          <div class="output-panel" id="output-panel">
+            <div class="output-section">
+              <h4>Headlines</h4>
+              <div class="headline-list" id="headlines"></div>
+            </div>
+            <div class="output-section">
+              <h4>Body Copy Variants</h4>
+              <div class="copy-list" id="copy-variants"></div>
+            </div>
+            <div class="output-section">
+              <h4>Visual Concepts</h4>
+              <div class="visual-grid" id="visuals"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+/* Deal Room Copilot Styles */
+.sidebar-header { margin-bottom: var(--space-lg); }
+.sidebar-header h2 { font-size: 1.25rem; }
+.deal-list { display: flex; flex-direction: column; gap: var(--space-xs); }
+.deal-name { display: block; font-weight: 500; }
+.deal-value { font-size: 0.75rem; }
+.header-left { display: flex; align-items: center; gap: var(--space-md); }
+.header-left h1 { font-size: 1.125rem; }
+.header-right { margin-left: auto; }
+
+.deal-layout { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); }
+.requirements-panel, .response-panel { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: var(--space-lg); max-height: calc(100vh - 200px); overflow-y: auto; }
+.panel-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-md); position: sticky; top: 0; background: var(--bg-secondary); padding-bottom: var(--space-sm); }
+.panel-header h3 { font-size: 1rem; }
+
+.requirements-list { display: flex; flex-direction: column; gap: var(--space-sm); }
+.requirement-item { display: flex; align-items: flex-start; gap: var(--space-md); padding: var(--space-md); background: var(--bg-tertiary); border-radius: var(--radius-md); cursor: pointer; transition: background var(--transition-fast); }
+.requirement-item:hover { background: var(--bg-hover); }
+.requirement-item.active { border-left: 3px solid var(--accent); }
+.req-status { width: 24px; height: 24px; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; flex-shrink: 0; }
+.req-status.complete { background: rgba(16,163,127,0.2); color: var(--success); }
+.req-status.partial { background: rgba(245,166,35,0.2); color: var(--warning); }
+.req-status.missing { background: rgba(239,68,68,0.2); color: var(--error); }
+.req-content { flex: 1; }
+.req-title { font-weight: 500; font-size: 0.875rem; margin-bottom: 2px; }
+.req-category { font-size: 0.75rem; color: var(--text-muted); }
+
+.response-content { color: var(--text-secondary); line-height: 1.7; margin-bottom: var(--space-lg); }
+.response-section { margin-bottom: var(--space-lg); }
+.response-section h4 { margin-bottom: var(--space-sm); color: var(--text-primary); }
+
+.gap-analysis { background: rgba(245,166,35,0.1); border: 1px solid var(--warning); border-radius: var(--radius-md); padding: var(--space-md); }
+.gap-analysis h4 { margin-bottom: var(--space-sm); color: var(--warning); }
+.gap-item { display: flex; align-items: center; gap: var(--space-sm); font-size: 0.875rem; margin-bottom: var(--space-xs); }

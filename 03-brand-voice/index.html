@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brand Voice Studio | GPT Apps</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <h2>Brand Voice</h2>
+        <span class="badge badge-success">Studio</span>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">Voice Profiles</span>
+          <button class="btn btn-ghost btn-sm">+ Add</button>
+        </div>
+        <div class="voice-list">
+          <div class="sidebar-item active" data-voice="professional">
+            <span class="voice-icon">💼</span>
+            <div class="voice-info">
+              <span class="voice-name">Professional</span>
+              <span class="voice-desc text-muted">Clear, authoritative</span>
+            </div>
+          </div>
+          <div class="sidebar-item" data-voice="friendly">
+            <span class="voice-icon">😊</span>
+            <div class="voice-info">
+              <span class="voice-name">Friendly</span>
+              <span class="voice-desc text-muted">Warm, approachable</span>
+            </div>
+          </div>
+          <div class="sidebar-item" data-voice="technical">
+            <span class="voice-icon">⚙️</span>
+            <div class="voice-info">
+              <span class="voice-name">Technical</span>
+              <span class="voice-desc text-muted">Precise, detailed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">Recent</span>
+        </div>
+        <div class="recent-list">
+          <div class="sidebar-item">
+            <span>Product launch email</span>
+          </div>
+          <div class="sidebar-item">
+            <span>Homepage copy</span>
+          </div>
+          <div class="sidebar-item">
+            <span>Support response</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <a href="../index.html" class="btn btn-ghost btn-sm">← Back</a>
+          <h1>Brand Voice Studio</h1>
+        </div>
+        <div class="header-right">
+          <button class="btn btn-secondary" onclick="showSettings()">
+            <span>⚙️</span>
+            <span>Settings</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="studio-layout">
+          <!-- Input Panel -->
+          <div class="panel input-panel">
+            <div class="panel-header">
+              <h3>Original Text</h3>
+              <button class="btn btn-ghost btn-sm" onclick="clearInput()">Clear</button>
+            </div>
+            <textarea id="input-text" class="form-textarea full-height" placeholder="Paste your text here to transform it to your brand voice...">We're excited to announce our new product! It's really great and we think you'll love it. The features are amazing and it will help you do things faster. Sign up now to get started.</textarea>
+          </div>
+
+          <!-- Controls -->
+          <div class="controls-panel">
+            <div class="control-group">
+              <label class="form-label">Voice Profile</label>
+              <select id="voice-select" class="form-select">
+                <option value="professional">💼 Professional</option>
+                <option value="friendly">😊 Friendly</option>
+                <option value="technical">⚙️ Technical</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="form-label">Output Channel</label>
+              <div class="tabs channel-tabs">
+                <button class="tab active" data-channel="email">Email</button>
+                <button class="tab" data-channel="landing">Landing Page</button>
+                <button class="tab" data-channel="social">Social</button>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-lg full-width" onclick="transformText()">
+              <span id="transform-icon">✨</span>
+              <span id="transform-text">Transform</span>
+            </button>
+
+            <div class="options-row">
+              <label class="checkbox-label">
+                <input type="checkbox" id="check-claims"> Verify claims
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="preserve-cta" checked> Preserve CTA
+              </label>
+            </div>
+          </div>
+
+          <!-- Output Panel -->
+          <div class="panel output-panel">
+            <div class="panel-header">
+              <h3>Transformed</h3>
+              <div class="panel-actions">
+                <button class="copy-btn" onclick="copyOutput()">
+                  <span id="copy-icon">📋</span>
+                  <span id="copy-text">Copy</span>
+                </button>
+              </div>
+            </div>
+            <div id="output-container" class="output-container">
+              <div class="empty-state">
+                <div class="empty-state-icon">✨</div>
+                <div class="empty-state-title">Ready to transform</div>
+                <p class="text-muted">Select a voice profile and click Transform</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Variants Section -->
+        <div class="variants-section" id="variants-section" style="display: none;">
+          <div class="section-header">
+            <h3>Channel Variants</h3>
+            <button class="btn btn-ghost btn-sm" onclick="generateAllVariants()">Generate All</button>
+          </div>
+          <div class="variants-grid" id="variants-grid">
+            <!-- Variants rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doc-to-System | GPT Apps</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <h2>Doc-to-System</h2>
+      </div>
+      <div class="section">
+        <div class="section-header"><span class="section-title">Document Types</span></div>
+        <div class="doc-types">
+          <div class="sidebar-item active" data-type="invoice"><span>🧾</span><span>Invoices</span></div>
+          <div class="sidebar-item" data-type="contract"><span>📄</span><span>Contracts</span></div>
+          <div class="sidebar-item" data-type="resume"><span>👤</span><span>Resumes</span></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-header"><span class="section-title">Recent</span></div>
+        <div class="recent-docs" id="recent-docs"></div>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <a href="../index.html" class="btn btn-ghost btn-sm">← Back</a>
+          <h1>Document Extraction</h1>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div id="upload-view" class="view">
+          <div class="upload-container">
+            <div class="upload-zone" onclick="document.getElementById('file-input').click()">
+              <div class="upload-zone-icon">📄</div>
+              <div class="upload-zone-text"><strong>Drop document</strong> or click to upload</div>
+              <div class="text-muted" style="font-size:0.875rem">PDF, PNG, JPG supported</div>
+            </div>
+            <input type="file" id="file-input" hidden accept=".pdf,.png,.jpg,.jpeg">
+            <button class="btn btn-primary btn-lg" style="margin-top:var(--space-lg)" onclick="processDocument()">Extract Data</button>
+          </div>
+        </div>
+
+        <div id="results-view" class="view" style="display:none">
+          <div class="results-layout">
+            <div class="preview-panel">
+              <h3>Document Preview</h3>
+              <div class="doc-preview" id="doc-preview">
+                <div class="mock-invoice">
+                  <div class="invoice-header">INVOICE #INV-2024-0847</div>
+                  <div class="invoice-row"><span>Vendor:</span><span>Acme Corp</span></div>
+                  <div class="invoice-row"><span>Date:</span><span>Dec 20, 2024</span></div>
+                  <div class="invoice-row"><span>Due:</span><span>Jan 20, 2025</span></div>
+                  <div class="invoice-row total"><span>Total:</span><span>$12,450.00</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="extraction-panel">
+              <div class="panel-header">
+                <h3>Extracted Fields</h3>
+                <span class="badge badge-success">98% Confidence</span>
+              </div>
+              <div class="fields-list" id="fields-list"></div>
+              <div class="integration-actions">
+                <h4>Push to System</h4>
+                <div class="integration-btns">
+                  <button class="btn btn-outline" onclick="pushTo('quickbooks')">📊 QuickBooks</button>
+                  <button class="btn btn-outline" onclick="pushTo('salesforce')">☁️ Salesforce</button>
+                  <button class="btn btn-outline" onclick="pushTo('sheets')">📗 Google Sheets</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

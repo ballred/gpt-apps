@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPT Apps - ChatGPT Native App Prototypes</title>
+  <link rel="stylesheet" href="shared/base.css">
+  <link rel="stylesheet" href="shared/components.css">
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero {
+      text-align: center;
+      padding: var(--space-2xl) var(--space-lg);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: var(--space-md);
+      background: linear-gradient(135deg, var(--accent) 0%, #6366f1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto var(--space-lg);
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: var(--space-lg);
+      padding: var(--space-xl);
+      max-width: 1400px;
+      margin: 0 auto;
+      flex: 1;
+    }
+
+    .app-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      transition: all var(--transition-fast);
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .app-header {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .app-icon {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-light);
+      border-radius: var(--radius-md);
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .app-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+
+    .app-category {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .app-description {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .app-tags {
+      display: flex;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .app-tag {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      background: var(--bg-tertiary);
+      border-radius: var(--radius-full);
+      color: var(--text-muted);
+    }
+
+    .footer {
+      text-align: center;
+      padding: var(--space-lg);
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    .footer a {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1>GPT Apps</h1>
+    <p>12 interactive prototypes exploring ChatGPT-native app concepts. Based on AI usage research and Facebook Canvas platform lessons.</p>
+    <div class="hero-meta">
+      <span>12 Prototypes</span>
+      <span>•</span>
+      <span>Interactive Demos</span>
+      <span>•</span>
+      <span>For User Testing</span>
+    </div>
+  </header>
+
+  <main class="apps-grid">
+    <a href="01-meetingops/index.html" class="app-card">
+      <div class="app-header">
+        <div class="app-icon">📋</div>
+        <div>
+          <div class="app-title">MeetingOps</div>
+          <div class="app-category">Productivity</div>
+        </div>
+      </div>
+      <p class="app-description">Transform meetings into decisions, owners, tasks, and follow-up messages. Connect to calendar, Zoom, Slack, and task tools.</p>
+      <div class="app-tags">
+        <span class="app-tag">Meetings</span>
+        <span class="app-tag">Actions</span>
+        <span class="app-tag">Automation</span>
+      </div>
+    </a>
+
+    <a href="02-research-brief/index.html" class="app-card">
+      <div class="app-header">
+        <div class="app-icon">📊</div>
+        <div>
+          <div class="app-title">Research Brief Factory</div>
+          <div class="app-category">Research</div>
+        </div>
+      </div>
+      <p class="app-description">Generate board-ready briefs with executive summaries, citations, and stakeholder-specific versions. Track what changed since last time.</p>
+      <div class="app-tags">
+        <span class="app-tag">Briefs</span>
+        <span class="app-tag">Citations</span>
+        <span class="app-tag">Stakeholders</span>
+      </div>
+    </a>
+
+    <a href="03-brand-voice/index.html" class="app-card">
+      <div class="app-header">
+        <div class="app-icon">✍️</div>
+        <div>
+          <div class="app-title">Brand Voice Studio</div>
+          <div class="app-category">Writing</div>
+        </div>
+      </div>
+      <p class="app-description">Transform text to match your brand voice. Generate channel variants for email, landing pages, and social. Enforce style guidelines.</p>
+      <div class="app-tags">
+        <span class="app-tag">Brand</span>
+        <span class="app-tag">Voice</span>
+        <span class="app-tag">Multi-channel</span>
+      </div>
+    </a>
+
+    <a href="04-support-triage/index.html" class="app-card">
+      <div class="app-header">
+        <div class="app-icon">🎧</div>
+        <div>
+          <div class="app-title">Support Triage Autopilot</div>
+          <div class="app-category">Customer Service</div>
+        </div>
+      </div>
+      <p class="app-description">AI-powered ticket classification, response drafting, and escalation recommendations. Connect to Zendesk, Intercom, or HelpScout.</p>
+      <div class="app-tags">
+        <span class="app-tag">Support</span>
+        <span class="app-tag">Tickets</span>
+        <span class="app-tag">Automation</span>
+      </div>
+    </a>
+
+    <a href="05-deal-room/index.html" class="app-card">
+      <div class="app-header">
+        <div class="app-icon">🤝</div>
+        <div>
+          <div class="app-title">Deal Room Copilot</div>
+          <div class="app-category">Sales</div>
+        </div>
+      </div>
+      <p class="app-description">Process RFPs, map requirements to your capabilities, draft responses, and generate deal risk memos. Track gap analysis.</p>
+      <div class="app-tags">
+        <span class="app-tag">RFP</span>
+        <span class="app-tag">Proposals</span>
+        <span class="app-tag">Sales</span>
+      </div>
+    </a>
+
+    <a href="06-codebase-navigator/index.html" class="app-card">
+      <div class="app-header">
+        <div class="app-icon">💻</div>
+        <div>
+          <div class="app-title">Codebase Navigator</div>
+          <div class="app-category">Engineering</div>
+        </div>
+      </div>
+      <p class="app-description">Ask questions about your codebase with citations. Generate PR descriptions, suggest tests, and create release notes.</p>
+      <div class="app-tags">
+        <span class="app-tag">Code</span>
+        <span class="app-tag">GitHub</span>
+        <span class="app-tag">Documentation</span>
+      </div>
+    </a>
+
+    <a href="07-spreadsheet-check/index.html" class="app-card">
+      <div class="app-header">
+        <div class="app-icon">📈</div>
+        <div>
+          <div class="app-title">Spreadsheet Reality Check</div>
+          <div class="app-category">Operations</div>
+        </div>
+      </div>
+      <p class="app-description">Variance analysis, anomaly detection, and narrative explanations. Auto-generate the weekly ops review deck.</p>
+      <div class="app-tags">
+        <span class="app-tag">Excel</span>
+        <span class="app-tag">Analytics</span>
+        <span class="app-tag">Reporting</span>
+      </div>
+    </a>
+
+    <a href="08-compliance-interpreter/index.html" class="app-card">
+      <div class="app-header">
+        <div class="app-icon">⚖️</div>
+        <div>
+          <div class="app-title">Compliance Interpreter</div>
+          <div class="app-category">Legal</div>
+        </div>
+      </div>
+      <p class="app-description">Policy Q&A with citations to internal rules and regulations. Document redlining for compliance issues.</p>
+      <div class="app-tags">
+        <span class="app-tag">GDPR</span>
+        <span class="app-tag">SOC2</span>
+        <span class="app-tag">Policy</span>
+      </div>
+    </a>
+
+    <a href="09-tutor-quiz/index.html" class="app-card">
+      <div class="app-header">
+        <div class="app-icon">🎓</div>
+        <div>
+          <div class="app-title">Tutor Quiz Engine</div>
+          <div class="app-category">Education</div>
+        </div>
+      </div>
+      <p class="app-description">Adaptive quizzes, spaced repetition cards, and mistake explanations. Import syllabus or notes to generate content.</p>
+      <div class="app-tags">
+        <span class="app-tag">Learning</span>
+        <span class="app-tag">Quizzes</span>
+        <span class="app-tag">Flashcards</span>
+      </div>
+    </a>
+
+    <a href="10-decision-journal/index.html" class="app-card">
+      <div class="app-header">
+        <div class="app-icon">🎯</div>
+        <div>
+          <div class="app-title">Decision Journal</div>
+          <div class="app-category">Management</div>
+        </div>
+      </div>
+      <p class="app-description">Capture decisions with context, alternatives, and confidence. Schedule checkbacks and track outcomes over time.</p>
+      <div class="app-tags">
+        <span class="app-tag">Decisions</span>
+        <span class="app-tag">Premortem</span>
+        <span class="app-tag">Tracking</span>
+      </div>
+    </a>
+
+    <a href="11-doc-to-system/index.html" class="app-card">
+      <div class="app-header">
+        <div class="app-icon">📄</div>
+        <div>
+          <div class="app-title">Doc-to-System</div>
+          <div class="app-category">Data Entry</div>
+        </div>
+      </div>
+      <p class="app-description">Extract structured data from invoices, contracts, and resumes. Validate and push to CRM, ATS, or accounting systems.</p>
+      <div class="app-tags">
+        <span class="app-tag">Extraction</span>
+        <span class="app-tag">OCR</span>
+        <span class="app-tag">Integration</span>
+      </div>
+    </a>
+
+    <a href="12-creative-brief/index.html" class="app-card">
+      <div class="app-header">
+        <div class="app-icon">🎨</div>
+        <div>
+          <div class="app-title">Creative Brief Pipeline</div>
+          <div class="app-category">Marketing</div>
+        </div>
+      </div>
+      <p class="app-description">Generate copy variants and visual concepts from a creative brief. Export to Figma/Canva with brand checks.</p>
+      <div class="app-tags">
+        <span class="app-tag">Creative</span>
+        <span class="app-tag">Copy</span>
+        <span class="app-tag">Design</span>
+      </div>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <p>Built for user testing • Based on <a href="#">ChatGPT usage research</a> and <a href="#">Facebook Canvas lessons</a></p>
+  </footer>
+</body>
+</html>

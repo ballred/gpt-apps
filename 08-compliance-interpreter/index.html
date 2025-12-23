@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compliance Interpreter | GPT Apps</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="app-sidebar">
+      <div class="sidebar-header"><h2>Compliance</h2></div>
+      <div class="section">
+        <div class="section-header"><span class="section-title">Policy Sources</span></div>
+        <div class="source-list">
+          <div class="sidebar-item active"><span>📋</span><span>Internal Policies</span></div>
+          <div class="sidebar-item"><span>🏛️</span><span>GDPR</span></div>
+          <div class="sidebar-item"><span>🏛️</span><span>SOC 2</span></div>
+          <div class="sidebar-item"><span>🏛️</span><span>HIPAA</span></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-header"><span class="section-title">Recent Queries</span></div>
+        <div class="query-list">
+          <div class="sidebar-item"><span>Data retention rules</span></div>
+          <div class="sidebar-item"><span>Third-party sharing</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <a href="../index.html" class="btn btn-ghost btn-sm">← Back</a>
+          <h1>Policy & Compliance Interpreter</h1>
+        </div>
+        <div class="header-right">
+          <button class="btn btn-secondary" onclick="uploadDoc()">📄 Check Document</button>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="compliance-layout">
+          <div class="query-panel">
+            <div class="query-input-section">
+              <h3>Ask a Compliance Question</h3>
+              <textarea class="form-textarea" id="query-input" rows="3" placeholder="e.g., Can we store EU customer data in US servers?"></textarea>
+              <button class="btn btn-primary" onclick="submitQuery()">Get Answer</button>
+            </div>
+            <div class="answer-section" id="answer-section" style="display:none">
+              <div class="answer-header"><h4>Answer</h4><span class="badge" id="answer-status">Compliant</span></div>
+              <div class="answer-content" id="answer-content"></div>
+              <div class="citations-section">
+                <h5>Cited Regulations</h5>
+                <div id="citations-list"></div>
+              </div>
+            </div>
+          </div>
+          <div class="checklist-panel">
+            <h3>Compliance Checklist</h3>
+            <div class="checklist" id="checklist"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

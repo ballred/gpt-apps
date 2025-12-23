@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deal Room Copilot | GPT Apps</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="app-sidebar">
+      <div class="sidebar-header"><h2>Deal Room</h2></div>
+      <div class="section">
+        <div class="section-header"><span class="section-title">Active Deals</span></div>
+        <div class="deal-list">
+          <div class="sidebar-item active"><span>🏢</span><div><span class="deal-name">Acme Corp RFP</span><span class="deal-value text-muted">$450K</span></div></div>
+          <div class="sidebar-item"><span>🏢</span><div><span class="deal-name">TechStart Proposal</span><span class="deal-value text-muted">$120K</span></div></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <a href="../index.html" class="btn btn-ghost btn-sm">← Back</a>
+          <h1>Deal Room Copilot</h1>
+        </div>
+        <div class="header-right">
+          <button class="btn btn-primary" onclick="exportProposal()">📤 Export Proposal</button>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="deal-layout">
+          <div class="requirements-panel">
+            <div class="panel-header"><h3>RFP Requirements</h3><span class="badge badge-info">24 items</span></div>
+            <div class="requirements-list" id="requirements-list"></div>
+          </div>
+          <div class="response-panel">
+            <div class="panel-header"><h3>Generated Response</h3><button class="btn btn-ghost btn-sm" onclick="regenerate()">🔄</button></div>
+            <div class="response-content" id="response-content"></div>
+            <div class="gap-analysis">
+              <h4>⚠️ Gap Analysis</h4>
+              <div id="gaps-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

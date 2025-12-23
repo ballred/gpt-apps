@@ -1,0 +1,238 @@
+/* Tutor Quiz - Custom Styles */
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.sidebar-header h2 {
+  font-size: 1.25rem;
+}
+
+.topic-icon {
+  font-size: 1.25rem;
+}
+
+.progress-stats {
+  display: flex;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-value {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: var(--space-lg);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.header-left h1 {
+  font-size: 1.125rem;
+}
+
+.header-right {
+  margin-left: auto;
+}
+
+/* Upload Container */
+.upload-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: var(--space-xl) 0;
+}
+
+/* Quiz Container */
+.quiz-container {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Question Card */
+.question-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  animation: slideUp var(--transition-base);
+}
+
+.question-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-lg);
+}
+
+.question-number {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.question-text {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  margin-bottom: var(--space-xl);
+}
+
+/* Options */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--bg-tertiary);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.option:hover {
+  border-color: var(--border-light);
+  background: var(--bg-hover);
+}
+
+.option.selected {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.option.correct {
+  border-color: var(--success);
+  background: rgba(16, 163, 127, 0.15);
+}
+
+.option.incorrect {
+  border-color: var(--error);
+  background: rgba(239, 68, 68, 0.15);
+}
+
+.option-letter {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.875rem;
+  flex-shrink: 0;
+}
+
+.option.selected .option-letter {
+  background: var(--accent);
+  color: white;
+}
+
+.option.correct .option-letter {
+  background: var(--success);
+  color: white;
+}
+
+.option.incorrect .option-letter {
+  background: var(--error);
+  color: white;
+}
+
+.option-text {
+  flex: 1;
+  padding-top: 2px;
+}
+
+/* Feedback Card */
+.feedback-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  margin-top: var(--space-lg);
+  animation: slideUp var(--transition-base);
+}
+
+.feedback-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.feedback-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  font-size: 1.25rem;
+}
+
+.feedback-card.correct .feedback-icon {
+  background: rgba(16, 163, 127, 0.2);
+  color: var(--success);
+}
+
+.feedback-card.incorrect .feedback-icon {
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--error);
+}
+
+.feedback-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.feedback-card.correct .feedback-title {
+  color: var(--success);
+}
+
+.feedback-card.incorrect .feedback-title {
+  color: var(--error);
+}
+
+.feedback-explanation {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: var(--space-lg);
+  padding: var(--space-md);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+}
+
+/* Text size utility */
+.text-sm {
+  font-size: 0.875rem;
+}
+
+/* Chat adjustments for study mode */
+#study-view .chat-container {
+  height: calc(100vh - var(--header-height) - var(--space-lg) * 2);
+}

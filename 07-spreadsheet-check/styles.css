@@ -1,0 +1,29 @@
+/* Spreadsheet Reality Check Styles */
+.sidebar-header { margin-bottom: var(--space-lg); }
+.sidebar-header h2 { font-size: 1.25rem; }
+.file-list { display: flex; flex-direction: column; gap: var(--space-xs); }
+.header-left { display: flex; align-items: center; gap: var(--space-md); }
+.header-left h1 { font-size: 1.125rem; }
+.header-right { margin-left: auto; }
+
+.analysis-layout { display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-lg); }
+.table-panel, .narrative-panel { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: var(--space-lg); }
+.panel-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-md); }
+.panel-header h3 { font-size: 1rem; }
+
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.data-table th, .data-table td { padding: var(--space-sm) var(--space-md); text-align: left; border-bottom: 1px solid var(--border-color); }
+.data-table th { color: var(--text-muted); font-weight: 500; font-size: 0.75rem; text-transform: uppercase; }
+.data-table tr.anomaly { background: rgba(239,68,68,0.1); }
+.data-table tr.positive { background: rgba(16,163,127,0.1); }
+
+.change-positive { color: var(--success); }
+.change-negative { color: var(--error); }
+.status-ok { color: var(--success); }
+.status-warning { color: var(--warning); }
+.status-alert { color: var(--error); }
+
+.narrative-content { color: var(--text-secondary); line-height: 1.7; }
+.narrative-section { margin-bottom: var(--space-lg); padding-bottom: var(--space-lg); border-bottom: 1px solid var(--border-color); }
+.narrative-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.narrative-section h4 { display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm); color: var(--text-primary); }

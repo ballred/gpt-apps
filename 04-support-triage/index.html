@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support Triage Autopilot | GPT Apps</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar - Ticket Queue -->
+    <aside class="app-sidebar ticket-queue">
+      <div class="sidebar-header">
+        <h2>Ticket Queue</h2>
+        <span class="badge badge-warning" id="queue-count">5</span>
+      </div>
+
+      <div class="queue-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="urgent">Urgent</button>
+        <button class="filter-btn" data-filter="new">New</button>
+      </div>
+
+      <div class="ticket-list" id="ticket-list">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="queue-stats">
+        <div class="stat-row">
+          <span>Avg Response Time</span>
+          <span class="stat-value">2.4h</span>
+        </div>
+        <div class="stat-row">
+          <span>Resolved Today</span>
+          <span class="stat-value">12</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <a href="../index.html" class="btn btn-ghost btn-sm">← Back</a>
+          <h1>Support Triage Autopilot</h1>
+        </div>
+        <div class="header-right">
+          <button class="btn btn-secondary" onclick="refreshQueue()">
+            <span>🔄</span>
+            <span>Refresh</span>
+          </button>
+          <button class="btn btn-primary" onclick="autoTriageAll()">
+            <span>⚡</span>
+            <span>Auto-Triage All</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="triage-layout">
+          <!-- Ticket Detail -->
+          <div class="ticket-detail-panel" id="ticket-detail">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- AI Analysis Panel -->
+          <div class="ai-panel" id="ai-panel">
+            <div class="ai-panel-header">
+              <h3>🤖 AI Analysis</h3>
+              <button class="btn btn-ghost btn-sm" onclick="reanalyze()">Reanalyze</button>
+            </div>
+            <div class="ai-panel-content" id="ai-content">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+/* Creative Brief Pipeline Styles */
+.sidebar-header { margin-bottom: var(--space-lg); }
+.sidebar-header h2 { font-size: 1.25rem; }
+.asset-list, .brief-list { display: flex; flex-direction: column; gap: var(--space-xs); }
+.header-left { display: flex; align-items: center; gap: var(--space-md); }
+.header-left h1 { font-size: 1.125rem; }
+.header-right { margin-left: auto; }
+
+.creative-layout { display: grid; grid-template-columns: 350px 1fr; gap: var(--space-lg); }
+.brief-panel, .output-panel { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: var(--space-lg); }
+.brief-panel h3 { font-size: 1rem; margin-bottom: var(--space-lg); }
+
+.output-section { margin-bottom: var(--space-xl); }
+.output-section:last-child { margin-bottom: 0; }
+.output-section h4 { font-size: 0.875rem; color: var(--text-muted); margin-bottom: var(--space-md); text-transform: uppercase; letter-spacing: 0.05em; }
+
+.headline-list { display: flex; flex-direction: column; gap: var(--space-sm); }
+.headline-item { display: flex; align-items: center; justify-content: space-between; padding: var(--space-md); background: var(--bg-tertiary); border-radius: var(--radius-md); }
+.headline-text { font-size: 1.125rem; font-weight: 500; }
+.headline-actions { display: flex; gap: var(--space-xs); }
+
+.copy-list { display: flex; flex-direction: column; gap: var(--space-md); }
+.copy-item { padding: var(--space-md); background: var(--bg-tertiary); border-radius: var(--radius-md); }
+.copy-label { font-size: 0.75rem; color: var(--accent); margin-bottom: var(--space-xs); }
+.copy-text { color: var(--text-secondary); line-height: 1.6; }
+
+.visual-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
+.visual-card { background: var(--bg-tertiary); border-radius: var(--radius-md); overflow: hidden; }
+.visual-placeholder { aspect-ratio: 16/9; background: linear-gradient(135deg, var(--accent) 0%, #6366f1 100%); display: flex; align-items: center; justify-content: center; font-size: 2rem; }
+.visual-info { padding: var(--space-md); }
+.visual-title { font-weight: 500; margin-bottom: var(--space-xs); }
+.visual-desc { font-size: 0.75rem; color: var(--text-muted); }

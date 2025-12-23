@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spreadsheet Reality Check | GPT Apps</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="app-sidebar">
+      <div class="sidebar-header"><h2>Reality Check</h2></div>
+      <div class="section">
+        <div class="section-header"><span class="section-title">Recent Files</span></div>
+        <div class="file-list">
+          <div class="sidebar-item active"><span>📊</span><span>Q4 Financial Report.xlsx</span></div>
+          <div class="sidebar-item"><span>📊</span><span>Monthly Metrics.xlsx</span></div>
+          <div class="sidebar-item"><span>📊</span><span>Budget vs Actual.xlsx</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <a href="../index.html" class="btn btn-ghost btn-sm">← Back</a>
+          <h1>Spreadsheet Reality Check</h1>
+        </div>
+        <div class="header-right">
+          <button class="btn btn-primary" onclick="generateDeck()">📊 Generate Ops Deck</button>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="analysis-layout">
+          <div class="table-panel">
+            <div class="panel-header"><h3>Data Analysis</h3><span class="badge badge-warning">3 Anomalies</span></div>
+            <table class="data-table">
+              <thead><tr><th>Metric</th><th>This Period</th><th>Last Period</th><th>Δ Change</th><th>Status</th></tr></thead>
+              <tbody id="table-body"></tbody>
+            </table>
+          </div>
+          <div class="narrative-panel">
+            <div class="panel-header"><h3>What Moved and Why</h3></div>
+            <div class="narrative-content" id="narrative-content"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
